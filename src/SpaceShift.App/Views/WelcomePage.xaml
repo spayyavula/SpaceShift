@@ -1,0 +1,136 @@
+<Page x:Class="SpaceShift.App.Views.WelcomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:vm="clr-namespace:SpaceShift.App.ViewModels"
+      Background="{StaticResource BackgroundBrush}"
+      Title="Welcome">
+
+    <ScrollViewer Padding="32,28,32,16">
+        <StackPanel MaxWidth="600" HorizontalAlignment="Left">
+
+            <!-- Logo + Title -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBlock Text="⬡" FontSize="40" Foreground="{StaticResource AccentBrush}"
+                           VerticalAlignment="Center" Margin="0,0,14,0"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="SpaceShift"
+                               FontSize="{StaticResource FontTitle}"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource TextBrush}"/>
+                    <TextBlock Text="Folder Migration Tool"
+                               FontSize="{StaticResource FontSmall}"
+                               Foreground="{StaticResource AccentBrush}"
+                               FontWeight="SemiBold"
+                               Margin="0,2,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Tagline -->
+            <TextBlock Text="Free up space on your C: drive by safely moving folders to another drive"
+                       FontSize="{StaticResource FontSubtitle}"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       Margin="0,0,0,28"
+                       TextWrapping="Wrap"/>
+
+            <!-- Feature bullets -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="What SpaceShift does" FontSize="15" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextBrush}" Margin="0,0,0,4"/>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🔍" FontSize="18" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock Text="Smart Scanning" FontWeight="SemiBold"
+                                       Foreground="{StaticResource AccentBrush}"/>
+                            <TextBlock Text="Finds large, moveable folders in your user profile and classifies them by safety level."
+                                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🔒" FontSize="18" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock Text="Safe Migration" FontWeight="SemiBold"
+                                       Foreground="{StaticResource AccentBrush}"/>
+                            <TextBlock Text="Copies to destination, verifies integrity, then replaces with a directory junction. A .old backup is kept."
+                                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="↩️" FontSize="18" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                        <StackPanel>
+                            <TextBlock Text="One-Click Rollback" FontWeight="SemiBold"
+                                       Foreground="{StaticResource AccentBrush}"/>
+                            <TextBlock Text="If anything goes wrong, restore everything to its original state with a single click."
+                                       Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Admin status + system info -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                               Text="Administrator Status"
+                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1"
+                               Text="{Binding AdminStatusText}"
+                               FontWeight="SemiBold">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsAdmin}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource SuccessBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <Separator Grid.Row="1" Grid.ColumnSpan="2"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0"
+                               Text="User Profile"
+                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1"
+                               Text="{Binding UserProfilePath}"
+                               Foreground="{StaticResource TextBrush}" FontSize="13"
+                               FontFamily="Consolas"/>
+
+                    <Separator Grid.Row="3" Grid.ColumnSpan="2"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0"
+                               Text="Operating System"
+                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="13"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1"
+                               Text="{Binding OsVersion}"
+                               Foreground="{StaticResource TextBrush}" FontSize="13"/>
+                </Grid>
+            </Border>
+
+            <!-- Get started encouragement -->
+            <TextBlock Text="Click 'Get Started' to scan your drive and see how much space you can reclaim."
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       FontSize="13"
+                       HorizontalAlignment="Center"
+                       Margin="0,4,0,0"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

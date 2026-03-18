@@ -1,0 +1,19 @@
+## .NET / Visual Studio
+bin/
+obj/
+publish/
+*.user
+*.suo
+*.cache
+.vs/
+*.pdb
+
+## Build outputs
+SpaceShift-*.zip
+
+## OS files
+Thumbs.db
+.DS_Store
+
+## OMC / Claude
+.omc/
